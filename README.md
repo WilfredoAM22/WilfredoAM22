@@ -84,5 +84,7 @@ Creo en la **resiliencia técnica**: diseñar sistemas capaces de recuperarse an
 
 <div align="center">
 <br>
-<sub><b>▶ To Be Continued...</b></sub>
+<a href="https://github.com">
+  <img src="./to-be-continued.svg" alt="◀━━━ To Be Continued..." width="360" />
+</a>
 </div>
