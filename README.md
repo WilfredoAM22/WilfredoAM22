@@ -31,29 +31,6 @@ Construyo software que es fácil de mantener hoy y está preparado para crecer m
 - **[courier-logistics-web](https://github.com/WilfredoAM22/courier-logistics-web)**: frontend de la calculadora aduanal, con desglose de costos. `React` · `Tailwind CSS`
 - **[motor-conciliacion-pagos](https://github.com/WilfredoAM22/motor-conciliacion-pagos)** _(en desarrollo)_: motor de pagos y conciliación orientado a eventos, con máquina de estados del ciclo de vida del pago. `Arquitectura hexagonal` · `TDD` · `Java 21`
 
----
-
-## Tech Stack
-
-| Capa | Tecnologías |
-|---|---|
-| **Backend** | ![Java](https://img.shields.io/badge/Java-161B22?style=flat-square&logo=openjdk&logoColor=E6EDF3) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-161B22?style=flat-square&logo=springboot&logoColor=3FB950) ![Python](https://img.shields.io/badge/Python-161B22?style=flat-square&logo=python&logoColor=E6EDF3) |
-| **Base de datos** | ![SQL](https://img.shields.io/badge/SQL-161B22?style=flat-square&logo=postgresql&logoColor=E6EDF3) |
-| **Frontend** | ![React](https://img.shields.io/badge/React-161B22?style=flat-square&logo=react&logoColor=E6EDF3) ![TypeScript](https://img.shields.io/badge/TypeScript-161B22?style=flat-square&logo=typescript&logoColor=E6EDF3) ![JavaScript](https://img.shields.io/badge/JavaScript-161B22?style=flat-square&logo=javascript&logoColor=D29922) ![HTML5](https://img.shields.io/badge/HTML5-161B22?style=flat-square&logo=html5&logoColor=E6EDF3) ![CSS3](https://img.shields.io/badge/CSS3-161B22?style=flat-square&logo=css3&logoColor=E6EDF3) |
-| **Herramientas** | ![Git](https://img.shields.io/badge/Git-161B22?style=flat-square&logo=git&logoColor=E6EDF3) ![GitHub](https://img.shields.io/badge/GitHub-161B22?style=flat-square&logo=github&logoColor=E6EDF3) ![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ_IDEA-161B22?style=flat-square&logo=intellijidea&logoColor=E6EDF3) |
-
----
-
-## Actividad
-
-<div align="center">
-
-<img alt="Serpiente de contribuciones de WilfredoAM22" src="https://raw.githubusercontent.com/WilfredoAM22/WilfredoAM22/output/github-snake-dark.svg" width="100%" />
-
-<sub>La serpiente se come mis contribuciones del último año. <i>Nigerundayo</i>, pequeño commit.</sub>
-
-</div>
-
 <details>
 <summary><b>Estadísticas de GitHub</b></summary>
 
@@ -75,14 +52,6 @@ Construyo software que es fácil de mantener hoy y está preparado para crecer m
 ---
 
 ## Contacto
-
-Ante un incidente crítico en producción, mi protocolo es simple: mantener la calma, revisar los logs y, si hace falta, aplicar una retirada estratégica (*Nigerundayo*, ダッ!!) hacia un *rollback* seguro antes de corregir la causa raíz.
-
 Creo en la **resiliencia técnica**: diseñar sistemas capaces de recuperarse ante fallos y mejorar en cada iteración.
 
 **¿Hablamos?** Escríbeme por [LinkedIn](https://www.linkedin.com/in/wilfredo-alexis-mariano-78567a418/) o mira mi contenido técnico en [YouTube (@madebywilfrd)](https://youtube.com/@madebywilfrd).
-
-<div align="center">
-<br>
-<sub><b>▶ To Be Continued...</b></sub>
-</div>
