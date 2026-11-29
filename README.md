@@ -82,5 +82,5 @@ Creo en la **resiliencia técnica**: diseñar sistemas capaces de recuperarse an
 
 <div align="center">
 <br>
-<sub><b>▶ To Be Continued...</b></sub>
+<img src="https://demolab.com" alt="To Be Continued..." />
 </div>
