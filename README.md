@@ -81,10 +81,7 @@ Ante un incidente crítico en producción, mi protocolo es simple: mantener la c
 Creo en la **resiliencia técnica**: diseñar sistemas capaces de recuperarse ante fallos y mejorar en cada iteración.
 
 **¿Hablamos?** Escríbeme por [LinkedIn](https://www.linkedin.com/in/wilfredo-alexis-mariano-78567a418/) o mira mi contenido técnico en [YouTube (@madebywilfrd)](https://youtube.com/@madebywilfrd).
-
 <div align="center">
 <br>
-<a href="https://github.com">
-  <img src="./to-be-continued.svg" alt="◀━━━ To Be Continued..." width="360" />
-</a>
+<img src="./to-be-continued.svg" alt="◀━━━ To Be Continued..." width="360" />
 </div>
