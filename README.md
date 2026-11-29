@@ -48,7 +48,9 @@ Construyo software que es fácil de mantener hoy y está preparado para crecer m
 
 <div align="center">
 
-<img alt="Serpiente de contribuciones de WilfredoAM22" src="https://raw.githubusercontent.com/WilfredoAM22/WilfredoAM22/output/github-snake-dark.svg" />
+<img alt="Serpiente de contribuciones de WilfredoAM22" src="https://raw.githubusercontent.com/WilfredoAM22/WilfredoAM22/output/github-snake-dark.svg" width="100%" />
+
+<sub>La serpiente se come mis contribuciones del último año. <i>Nigerundayo</i>, pequeño commit.</sub>
 
 </div>
 
@@ -82,6 +84,5 @@ Creo en la **resiliencia técnica**: diseñar sistemas capaces de recuperarse an
 
 <div align="center">
 <br>
-<sub><b>◀━━━ To Be Continued... ┃ Próxima parada: el siguiente <code>git push</code></b></sub>
+<sub><b>▶ To Be Continued...</b></sub>
 </div>
-
