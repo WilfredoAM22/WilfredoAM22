@@ -4,7 +4,7 @@
 
 **Full Stack Developer** · Código limpio · Arquitectura escalable · Trabajo ágil
 
-<img src="assets/jojo/siguiente-linea.svg" alt="Tu siguiente línea será: «Voy a revisar sus repositorios fijados»... ¡Dime!" width="720">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&pause=1800&color=D29922&center=true&vCenter=true&width=760&height=36&lines=Tu+siguiente+l%C3%ADnea+ser%C3%A1%3A+%C2%ABVoy+a+revisar+sus+repositorios+fijados%C2%BB...+%C2%A1Dime!;Si+no+tiene+tests+ni+CI%2C+a%C3%BAn+no+est%C3%A1+terminado." alt="Tu siguiente línea será: «Voy a revisar sus repositorios fijados»... ¡Dime!" />
 
 <br>
 
@@ -44,6 +44,14 @@ Construyo software que es fácil de mantener hoy y está preparado para crecer m
 
 ---
 
+## Actividad
+
+<div align="center">
+
+<img alt="Serpiente de contribuciones de WilfredoAM22" src="https://raw.githubusercontent.com/WilfredoAM22/WilfredoAM22/output/github-snake-dark.svg" />
+
+</div>
+
 <details>
 <summary><b>Estadísticas de GitHub</b></summary>
 
@@ -54,6 +62,10 @@ Construyo software que es fácil de mantener hoy y está preparado para crecer m
 <img height="170" alt="GitHub Stats de WilfredoAM22" src="https://github-readme-stats.vercel.app/api?username=WilfredoAM22&show_icons=true&include_all_commits=true&hide_border=false&bg_color=0D1117&border_color=30363D&title_color=D29922&text_color=E6EDF3&icon_color=3FB950&ring_color=3FB950" />
 <img height="170" alt="Lenguajes más usados por WilfredoAM22" src="https://github-readme-stats.vercel.app/api/top-langs/?username=WilfredoAM22&layout=compact&langs_count=6&hide_border=false&bg_color=0D1117&border_color=30363D&title_color=D29922&text_color=E6EDF3" />
 
+<br><br>
+
+<img alt="Gráfico de actividad de WilfredoAM22" src="https://github-readme-activity-graph.vercel.app/graph?username=WilfredoAM22&bg_color=0D1117&color=3FB950&line=D29922&point=E6EDF3&area=true&area_color=3FB950&hide_border=true" width="95%" />
+
 </div>
 
 </details>
@@ -62,9 +74,7 @@ Construyo software que es fácil de mantener hoy y está preparado para crecer m
 
 ## Contacto
 
-Ante un incidente crítico en producción, mi protocolo es simple: mantener la calma, revisar los logs y, si hace falta, aplicar una retirada estratégica (*Nigerundayo*) hacia un *rollback* seguro antes de corregir la causa raíz.
-
-<img src="assets/jojo/nigerundayo.svg" alt="¡Nigerundayo! ダッ!!" width="320">
+Ante un incidente crítico en producción, mi protocolo es simple: mantener la calma, revisar los logs y, si hace falta, aplicar una retirada estratégica (*Nigerundayo*, ダッ!!) hacia un *rollback* seguro antes de corregir la causa raíz.
 
 Creo en la **resiliencia técnica**: diseñar sistemas capaces de recuperarse ante fallos y mejorar en cada iteración.
 
@@ -72,5 +82,5 @@ Creo en la **resiliencia técnica**: diseñar sistemas capaces de recuperarse an
 
 <div align="center">
 <br>
-<img src="assets/jojo/to-be-continued.svg" alt="To Be Continued..." width="260">
+<sub><b>▶ To Be Continued...</b></sub>
 </div>
