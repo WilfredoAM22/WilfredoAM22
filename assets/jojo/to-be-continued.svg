@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 36" width="260" height="36" role="img" aria-label="To Be Continued...">
-  <!-- Flecha: avanza unos píxeles y regresa, muy lento -->
-  <polygon points="14,10 14,26 28,18" fill="#D29922">
-    <animateTransform attributeName="transform" type="translate" values="0 0;4 0;0 0" dur="2.4s" repeatCount="indefinite"/>
-  </polygon>
-  <!-- Texto: pulso de opacidad suave -->
-  <text x="40" y="23" font-size="15" font-weight="600" letter-spacing="0.5" fill="#D29922" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">
+<svg width="420" height="58" viewBox="0 0 420 58" fill="none" xmlns="http://w3.org">
+  <rect x="1" y="1" width="418" height="56" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+  
+  <!-- Flecha estilo JoJo apuntando a la izquierda -->
+  <path d="M24 29 L46 14 L46 23 L105 23 L98 35 L46 35 L46 44 Z" fill="#D29922"/>
+  <path d="M112 23 L122 23 L115 35 L105 35 Z" fill="#D29922" opacity="0.8"/>
+  <path d="M128 23 L135 23 L128 35 L121 35 Z" fill="#D29922" opacity="0.5"/>
+
+  <!-- Texto To Be Continued -->
+  <text x="152" y="34" fill="#E6EDF3" font-family="'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-style="italic" font-weight="800" font-size="20" letter-spacing="1.2">
     To Be Continued...
-    <animate attributeName="opacity" values="0.75;1;0.75" dur="2.4s" repeatCount="indefinite"/>
   </text>
 </svg>
