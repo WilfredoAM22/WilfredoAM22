@@ -82,5 +82,6 @@ Creo en la **resiliencia técnica**: diseñar sistemas capaces de recuperarse an
 
 <div align="center">
 <br>
-<img src="https://demolab.com" alt="To Be Continued..." />
+<sub><b>◀━━━ To Be Continued... ┃ Próxima parada: el siguiente <code>git push</code></b></sub>
 </div>
+
