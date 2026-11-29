@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 68" width="720" height="68" role="img" aria-label="Tu siguiente línea será: «Voy a revisar sus repositorios fijados»... ¡Dime!">
+  <g font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-style="italic">
+    <!-- Frase principal: aparece con un fundido suave -->
+    <text x="360" y="26" text-anchor="middle" font-size="15" fill="#8B949E" opacity="0">
+      Tu siguiente línea será: «Voy a revisar sus repositorios fijados»...
+      <animate attributeName="opacity" from="0" to="1" dur="1.2s" begin="0.2s" fill="freeze"/>
+    </text>
+    <!-- ¡Dime!: entra después y vibra una sola vez -->
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="1.6s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0.8 0;-0.8 0;0.8 0;-0.8 0;0 0" dur="0.35s" begin="2.1s" fill="freeze"/>
+      <text x="360" y="54" text-anchor="middle" font-size="17" font-weight="600" fill="#D29922">¡Dime!</text>
+    </g>
+    <!-- ゴゴゴ: latido de opacidad muy tenue -->
+    <text x="398" y="54" font-size="14" font-style="normal" fill="#D29922" opacity="0.25" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo',sans-serif">
+      ゴ ゴ ゴ
+      <animate attributeName="opacity" values="0.15;0.5;0.15" dur="3s" begin="2.6s" repeatCount="indefinite"/>
+    </text>
+  </g>
+</svg>

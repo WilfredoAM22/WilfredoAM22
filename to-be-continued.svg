@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 36" width="260" height="36" role="img" aria-label="To Be Continued...">
+  <!-- Flecha: avanza unos píxeles y regresa, muy lento -->
+  <polygon points="14,10 14,26 28,18" fill="#D29922">
+    <animateTransform attributeName="transform" type="translate" values="0 0;4 0;0 0" dur="2.4s" repeatCount="indefinite"/>
+  </polygon>
+  <!-- Texto: pulso de opacidad suave -->
+  <text x="40" y="23" font-size="15" font-weight="600" letter-spacing="0.5" fill="#D29922" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">
+    To Be Continued...
+    <animate attributeName="opacity" values="0.75;1;0.75" dur="2.4s" repeatCount="indefinite"/>
+  </text>
+</svg>
