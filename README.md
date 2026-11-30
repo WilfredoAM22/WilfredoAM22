@@ -17,7 +17,7 @@
 
 ## Sobre mí
 
-Construyo software que es fácil de mantener hoy y está preparado para crecer mañana. Mi lema: **si no tiene tests ni CI, aún no está terminado.**
+Construyo software que es fácil de mantener hoy y está preparado para crecer mañana.
 
 - **Código limpio:** nombres claros, responsabilidades bien definidas y pruebas que den confianza.
 - **Arquitectura escalable:** elijo las herramientas según el problema, no por moda.
