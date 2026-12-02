@@ -1,1 +1,73 @@
 
+name: Buscaminas Interactivo
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: minesweeper-community-game
+  cancel-in-progress: false
+
+jobs:
+  play:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issues' &&
+      startsWith(github.event.issue.title, 'minesweeper:'))
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Procesar jugada
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: python scripts/minesweeper.py
+
+      - name: Guardar cambios
+        env:
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md scripts/minesweeper_state.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualización del Buscaminas comunitario"
+            git push origin HEAD:${{ github.event.repository.default_branch }}
+          fi
+
+      - name: Cerrar issue procesado
+        if: github.event_name == 'issues' && success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: '✅ ¡Jugada procesada! El tablero ha sido actualizado.'
+            });
+
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            });
