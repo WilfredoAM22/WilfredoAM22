@@ -102,6 +102,21 @@ def validate_state(state):
 
     if mine_count != MINES:
         raise ValueError("El tablero no contiene exactamente seis minas.")
+        
+        for row in range(ROWS):
+    for col in range(COLS):
+        if board[row][col] == "M":
+            continue
+
+        expected = sum(
+            board[nr][nc] == "M"
+            for nr, nc in neighbors(row, col)
+        )
+
+        if board[row][col] != expected:
+            raise ValueError(
+                f"Conteo incorrecto de minas en {row}, {col}."
+            )
 
     for row in range(ROWS):
         for col in range(COLS):
