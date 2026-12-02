@@ -1,0 +1,23 @@
+
+{
+  "board": [
+    ["M", 1, 0, 0, 0, 0],
+    [2, 2, 1, 0, 0, 0],
+    [1, "M", 1, 0, 0, 0],
+    [1, 1, 1, 0, 0, 0],
+    [0, 0, 0, 0, "M", 0],
+    [0, 0, 0, "M", 1, 0]
+  ],
+  "revealed": [
+    [false, false, false, false, false, false],
+    [false, false, false, false, false, false],
+    [false, false, false, false, false, false],
+    [false, false, false, false, false, false],
+    [false, false, false, false, false, false],
+    [false, false, false, false, false, false]
+  ],
+  "status": "playing",
+  "last_player": "Nadie aún",
+  "wins": 0,
+  "losses": 0
+}
