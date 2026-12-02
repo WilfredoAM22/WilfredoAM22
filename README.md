@@ -31,6 +31,13 @@ Construyo software que es fácil de mantener hoy y está preparado para crecer m
 - **[courier-logistics-web](https://github.com/WilfredoAM22/courier-logistics-web)**: frontend de la calculadora aduanal, con desglose de costos. `React` · `Tailwind CSS`
 - **[motor-conciliacion-pagos](https://github.com/WilfredoAM22/motor-conciliacion-pagos)** _(en desarrollo)_: motor de pagos y conciliación orientado a eventos, con máquina de estados del ciclo de vida del pago. `Arquitectura hexagonal` · `TDD` · `Java 21`
 
+---
+
+## 💣 Buscaminas Comunitario
+
+<!-- MINESWEEPER:START -->
+<!-- MINESWEEPER:END -->
+
 <details>
 <summary><b>Estadísticas de GitHub</b></summary>
 
