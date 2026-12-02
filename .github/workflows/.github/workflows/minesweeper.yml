@@ -1,73 +1,149 @@
-
-name: Buscaminas Interactivo
+name: Community Minesweeper
 
 on:
   issues:
     types: [opened]
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
   issues: write
 
+# Las Issues abiertas forman la cola durable. Si Actions reemplaza una
+# ejecución pendiente por concurrencia, la siguiente ejecución vuelve a
+# recorrer la cola. El cron sirve de recuperación si se pierde un evento.
 concurrency:
-  group: minesweeper-community-game
+  group: community-minesweeper-queue
   cancel-in-progress: false
 
 jobs:
-  play:
+  process:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'issues' &&
-      startsWith(github.event.issue.title, 'minesweeper:'))
+      github.event_name != 'issues' ||
+      startsWith(github.event.issue.title, 'minesweeper:')
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repo
+      - name: Checkout public profile repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: ${{ github.event.repository.default_branch || github.ref_name }}
 
-      - name: Configurar Python
+      - name: Check private-state credential exists
+        env:
+          STATE_TOKEN: ${{ secrets.MINESWEEPER_STATE_TOKEN }}
+        run: |
+          if [ -z "$STATE_TOKEN" ]; then
+            echo "Missing Actions secret MINESWEEPER_STATE_TOKEN. Configure a fine-grained token limited to WilfredoAM22/minesweeper-state with Contents read/write. No move was processed." >&2
+            exit 1
+          fi
+
+      - name: Checkout private game state
+        uses: actions/checkout@v4
+        with:
+          repository: WilfredoAM22/minesweeper-state
+          ref: main
+          path: .private-state
+          token: ${{ secrets.MINESWEEPER_STATE_TOKEN }}
+          persist-credentials: true
+
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Procesar jugada
+      - name: Process open move queue
+        id: process_moves
         env:
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          STATE_FILE: .private-state/minesweeper_state.json
+          README_FILE: README.md
+          GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/minesweeper.py
 
-      - name: Guardar cambios
+      - name: Commit private game state
+        run: |
+          git -C .private-state config user.name "github-actions[bot]"
+          git -C .private-state config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C .private-state add minesweeper_state.json
+
+          if ! git -C .private-state diff --cached --quiet; then
+            git -C .private-state commit -m "Update community Minesweeper state"
+            git -C .private-state push origin HEAD:main
+          fi
+
+      - name: Commit public README board
         env:
-          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch || github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add README.md scripts/minesweeper_state.json
+          git add README.md
 
           if ! git diff --cached --quiet; then
-            git commit -m "Actualización del Buscaminas comunitario"
-            git push origin HEAD:${{ github.event.repository.default_branch }}
+            git commit -m "Update community Minesweeper board"
+            git push origin "HEAD:$DEFAULT_BRANCH"
           fi
 
-      - name: Cerrar issue procesado
-        if: github.event_name == 'issues' && success()
+      - name: Respond to processed and rejected Issues
+        if: success()
         uses: actions/github-script@v7
+        env:
+          PROCESSED: ${{ steps.process_moves.outputs.processed }}
+          REJECTED: ${{ steps.process_moves.outputs.rejected }}
         with:
           script: |
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body: '✅ ¡Jugada procesada! El tablero ha sido actualizado.'
-            });
+            const processed = JSON.parse(process.env.PROCESSED || '[]');
+            const rejected = JSON.parse(process.env.REJECTED || '[]');
 
-            await github.rest.issues.update({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              state: 'closed'
-            });
+            for (const issue_number of processed) {
+              const marker = '<!-- minesweeper:processed -->';
+              const comments = await github.paginate(
+                github.rest.issues.listComments,
+                {
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number,
+                  per_page: 100
+                }
+              );
+
+              if (!comments.some(comment => comment.body?.includes(marker))) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number,
+                  body: `${marker}\n✅ Move processed. The shared README board has been updated.`
+                });
+              }
+
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number,
+                state: 'closed'
+              });
+            }
+
+            for (const issue_number of rejected) {
+              const marker = '<!-- minesweeper:rejected -->';
+              const comments = await github.paginate(
+                github.rest.issues.listComments,
+                {
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number,
+                  per_page: 100
+                }
+              );
+
+              if (!comments.some(comment => comment.body?.includes(marker))) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number,
+                  body: `${marker}\n⚠️ Move not applied. Use an unrevealed A1–F6 cell during an active game, or open an Issue titled exactly \`minesweeper:reset\` to start a new game.`
+                });
+              }
+            }
