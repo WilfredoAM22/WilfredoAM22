@@ -1,117 +1,132 @@
+"""Private-state Minesweeper engine and README renderer."""
 
+from __future__ import annotations
+
+import fcntl
 import json
 import os
 import random
 import re
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote
+from urllib.request import Request, urlopen
 
 ROWS = 6
 COLS = 6
 MINES = 6
-
-STATE_FILE = Path(os.environ.get("STATE_FILE", "minesweeper_state.json"))
-README_FILE = Path(os.environ.get("README_FILE", "README.md"))
+REPO = "WilfredoAM22/WilfredoAM22"
 
 START_MARKER = "<!-- MINESWEEPER:START -->"
 END_MARKER = "<!-- MINESWEEPER:END -->"
 
-STATUS_VALUES = {"playing", "won", "lost"}
-COORDINATE_PATTERN = re.compile(r"^minesweeper:([A-F][1-6])$", re.I)
+STATE_FILE = Path(os.getenv("STATE_FILE", "scripts/minesweeper_state.json"))
+README_FILE = Path(os.getenv("README_FILE", "README.md"))
 
+COORDINATE_PATTERN = re.compile(r"minesweeper:([A-Fa-f][1-6])\Z")
 
-def neighbors(row, col):
-    for dr in (-1, 0, 1):
-        for dc in (-1, 0, 1):
-            if dr == 0 and dc == 0:
-                continue
-
-            nr, nc = row + dr, col + dc
-
-            if 0 <= nr < ROWS and 0 <= nc < COLS:
-                yield nr, nc
+NUM_EMOJIS = {
+    0: "⬜",
+    1: "1️⃣",
+    2: "2️⃣",
+    3: "3️⃣",
+    4: "4️⃣",
+    5: "5️⃣",
+    6: "6️⃣",
+    7: "7️⃣",
+    8: "8️⃣",
+}
 
 
 def new_game(wins=0, losses=0):
-    mine_positions = set(
-        random.sample(range(ROWS * COLS), MINES)
-    )
+    """Create a valid 6 x 6 game with exactly six mines."""
+    if type(wins) is not int or wins < 0:
+        raise ValueError("wins must be a non-negative integer.")
 
-    board = []
+    if type(losses) is not int or losses < 0:
+        raise ValueError("losses must be a non-negative integer.")
+
+    board = [[0 for _ in range(COLS)] for _ in range(ROWS)]
+    revealed = [[False for _ in range(COLS)] for _ in range(ROWS)]
+
+    positions = random.sample(range(ROWS * COLS), MINES)
+
+    for position in positions:
+        row, col = divmod(position, COLS)
+        board[row][col] = "M"
 
     for row in range(ROWS):
-        current_row = []
-
         for col in range(COLS):
-            position = row * COLS + col
+            if board[row][col] == "M":
+                continue
 
-            if position in mine_positions:
-                current_row.append("M")
-            else:
-                count = sum(
-                    nr * COLS + nc in mine_positions
-                    for nr, nc in neighbors(row, col)
-                )
-                current_row.append(count)
-
-        board.append(current_row)
+            board[row][col] = sum(
+                board[neighbor_row][neighbor_col] == "M"
+                for neighbor_row, neighbor_col in neighbors(row, col)
+            )
 
     return {
         "board": board,
-        "revealed": [
-            [False for _ in range(COLS)]
-            for _ in range(ROWS)
-        ],
+        "revealed": revealed,
         "status": "playing",
         "last_player": "Nadie aún",
         "wins": wins,
         "losses": losses,
-        "processed_issues": []
+        "processed_issues": [],
     }
+
+
+def neighbors(row, col):
+    """Return valid neighboring coordinates, excluding the source cell."""
+    if (
+        type(row) is not int
+        or type(col) is not int
+        or not (0 <= row < ROWS and 0 <= col < COLS)
+    ):
+        raise ValueError("Coordinate outside the board.")
+
+    for neighbor_row in range(max(0, row - 1), min(ROWS, row + 2)):
+        for neighbor_col in range(max(0, col - 1), min(COLS, col + 2)):
+            if (neighbor_row, neighbor_col) != (row, col):
+                yield neighbor_row, neighbor_col
 
 
 def validate_state(state):
+    """Reject dimensions, counters or board values that would corrupt the game."""
     if not isinstance(state, dict):
-        raise ValueError("El estado debe ser un objeto JSON.")
+        raise ValueError("State must be a JSON object.")
 
-    required = {
-        "board",
-        "revealed",
-        "status",
-        "last_player",
-        "wins",
-        "losses"
-    }
+    board = state.get("board")
+    revealed = state.get("revealed")
 
-    if not required.issubset(state):
-        raise ValueError("Faltan campos obligatorios.")
+    if (
+        not isinstance(board, list)
+        or len(board) != ROWS
+        or any(
+            not isinstance(row, list) or len(row) != COLS
+            for row in board
+        )
+    ):
+        raise ValueError("Board must be exactly 6 x 6.")
 
-    board = state["board"]
-    revealed = state["revealed"]
+    if (
+        not isinstance(revealed, list)
+        or len(revealed) != ROWS
+        or any(
+            not isinstance(row, list) or len(row) != COLS
+            for row in revealed
+        )
+    ):
+        raise ValueError("Reveal matrix must be exactly 6 x 6.")
 
-    if not isinstance(board, list) or len(board) != ROWS:
-        raise ValueError("Dimensiones incorrectas del tablero.")
-
-    if not isinstance(revealed, list) or len(revealed) != ROWS:
-        raise ValueError("Dimensiones incorrectas de revelado.")
-
-    for row in range(ROWS):
-        if not isinstance(board[row], list) or len(board[row]) != COLS:
-            raise ValueError("Fila incorrecta en el tablero.")
-
-        if not isinstance(revealed[row], list) or len(revealed[row]) != COLS:
-            raise ValueError("Fila incorrecta en revelado.")
-
-        for col in range(COLS):
-            if not isinstance(revealed[row][col], bool):
-                raise ValueError("Casilla revelada inválida.")
-
-            value = board[row][col]
-
-            if value != "M" and (
-                type(value) is not int or not 0 <= value <= 8
-            ):
-                raise ValueError("Valor de casilla inválido.")
+    if any(
+        type(value) is not bool
+        for row in revealed
+        for value in row
+    ):
+        raise ValueError("Reveal values must be booleans.")
 
     mine_count = sum(
         value == "M"
@@ -120,256 +135,508 @@ def validate_state(state):
     )
 
     if mine_count != MINES:
-        raise ValueError("El tablero debe tener exactamente seis minas.")
+        raise ValueError("Board must contain exactly six mines.")
 
     for row in range(ROWS):
         for col in range(COLS):
-            if board[row][col] == "M":
+            value = board[row][col]
+
+            if value == "M":
                 continue
 
+            if type(value) is not int or not 0 <= value <= 8:
+                raise ValueError("Invalid board cell value.")
+
             expected = sum(
-                board[nr][nc] == "M"
-                for nr, nc in neighbors(row, col)
+                board[neighbor_row][neighbor_col] == "M"
+                for neighbor_row, neighbor_col in neighbors(row, col)
             )
 
-            if board[row][col] != expected:
-                raise ValueError("Conteo incorrecto de minas adyacentes.")
+            if value != expected:
+                raise ValueError(
+                    f"Incorrect adjacent-mine count at "
+                    f"{chr(65 + col)}{row + 1}."
+                )
 
-    if state["status"] not in STATUS_VALUES:
-        raise ValueError("Estado de partida inválido.")
+    if state.get("status") not in ("playing", "won", "lost"):
+        raise ValueError("Invalid game status.")
 
-    for key in ("wins", "losses"):
-        if type(state[key]) is not int or state[key] < 0:
-            raise ValueError(f"Contador inválido: {key}.")
+    for counter in ("wins", "losses"):
+        if type(state.get(counter)) is not int or state[counter] < 0:
+            raise ValueError(
+                f"{counter} must be a non-negative integer."
+            )
 
-    if not isinstance(state["last_player"], str):
-        raise ValueError("Jugador inválido.")
+    if not isinstance(state.get("last_player"), str):
+        raise ValueError("last_player must be a string.")
 
-    processed = state.setdefault("processed_issues", [])
+    processed_issues = state.get("processed_issues", [])
 
-    if not isinstance(processed, list):
-        raise ValueError("Registro de Issues inválido.")
+    if (
+        not isinstance(processed_issues, list)
+        or any(
+            type(issue_number) is not int or issue_number <= 0
+            for issue_number in processed_issues
+        )
+        or len(processed_issues) != len(set(processed_issues))
+    ):
+        raise ValueError("processed_issues is invalid.")
 
-    if any(type(issue) is not int or issue < 1 for issue in processed):
-        raise ValueError("Número de Issue inválido.")
+    mine_revealed = any(
+        revealed[row][col] and board[row][col] == "M"
+        for row in range(ROWS)
+        for col in range(COLS)
+    )
 
-    return state
+    safe_revealed = sum(
+        revealed[row][col] and board[row][col] != "M"
+        for row in range(ROWS)
+        for col in range(COLS)
+    )
+
+    if state["status"] == "playing" and (
+        mine_revealed
+        or safe_revealed == ROWS * COLS - MINES
+    ):
+        raise ValueError("Playing state conflicts with revealed cells.")
+
+    if state["status"] == "lost" and not mine_revealed:
+        raise ValueError("Lost state must reveal at least one mine.")
+
+    if state["status"] == "won" and (
+        mine_revealed
+        or safe_revealed != ROWS * COLS - MINES
+    ):
+        raise ValueError(
+            "Won state must reveal all safe cells and no mines."
+        )
 
 
-def load_state():
-    if not STATE_FILE.exists():
+@contextmanager
+def state_lock(path=None):
+    """Serialize local workflow operations on the runner."""
+    target = Path(path or STATE_FILE)
+    target.parent.mkdir(parents=True, exist_ok=True)
+
+    with target.with_suffix(target.suffix + ".lock").open(
+        "a+",
+        encoding="utf-8",
+    ) as lock_file:
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+
+def load_state(path=None):
+    target = Path(path or STATE_FILE)
+
+    if not target.exists():
         return new_game()
 
     try:
-        with STATE_FILE.open("r", encoding="utf-8") as file:
-            state = json.load(file)
+        state = json.loads(target.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
-        raise ValueError("No se puede leer el estado privado.") from error
+        raise ValueError(
+            "Private state is unreadable; refusing to overwrite it."
+        ) from error
 
-    return validate_state(state)
+    validate_state(state)
+    return state
 
 
-def save_state(state):
+def save_state(state, path=None):
     validate_state(state)
 
-    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    target = Path(path or STATE_FILE)
+    target.parent.mkdir(parents=True, exist_ok=True)
 
-    fd, temporary_name = tempfile.mkstemp(
-        dir=STATE_FILE.parent,
-        prefix=".minesweeper-",
-        suffix=".tmp"
-    )
+    temporary_name = None
 
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as file:
+        with tempfile.NamedTemporaryFile(
+            "w",
+            encoding="utf-8",
+            dir=target.parent,
+            delete=False,
+        ) as temporary_file:
+            temporary_name = temporary_file.name
             json.dump(
                 state,
-                file,
+                temporary_file,
+                indent=2,
                 ensure_ascii=False,
-                indent=2
             )
-            file.write("\n")
+            temporary_file.write("\n")
+            temporary_file.flush()
+            os.fsync(temporary_file.fileno())
 
-        os.replace(temporary_name, STATE_FILE)
-
+        os.replace(temporary_name, target)
     finally:
-        if os.path.exists(temporary_name):
+        if temporary_name and os.path.exists(temporary_name):
             os.unlink(temporary_name)
 
 
 def reveal(state, row, col):
+    validate_state(state)
+
     if state["status"] != "playing":
-        return "La partida ya terminó."
+        raise ValueError("The game has already ended.")
+
+    if (
+        type(row) is not int
+        or type(col) is not int
+        or not (0 <= row < ROWS and 0 <= col < COLS)
+    ):
+        raise ValueError("Coordinate outside the board.")
 
     if state["revealed"][row][col]:
-        return "Esa casilla ya fue revelada."
+        raise ValueError("That cell has already been revealed.")
 
-    board = state["board"]
-    revealed = state["revealed"]
-
-    if board[row][col] == "M":
+    if state["board"][row][col] == "M":
+        state["revealed"][row][col] = True
         state["status"] = "lost"
         state["losses"] += 1
 
-        for r in range(ROWS):
-            for c in range(COLS):
-                if board[r][c] == "M":
-                    revealed[r][c] = True
+        for revealed_row in range(ROWS):
+            for revealed_col in range(COLS):
+                if state["board"][revealed_row][revealed_col] == "M":
+                    state["revealed"][revealed_row][revealed_col] = True
 
-        return "💥 Has encontrado una mina. Partida perdida."
+        return
 
     pending = [(row, col)]
 
     while pending:
         current_row, current_col = pending.pop()
 
-        if revealed[current_row][current_col]:
+        if (
+            state["revealed"][current_row][current_col]
+            or state["board"][current_row][current_col] == "M"
+        ):
             continue
 
-        if board[current_row][current_col] == "M":
-            continue
+        state["revealed"][current_row][current_col] = True
 
-        revealed[current_row][current_col] = True
-
-        if board[current_row][current_col] == 0:
-            for nr, nc in neighbors(current_row, current_col):
-                if not revealed[nr][nc] and board[nr][nc] != "M":
-                    pending.append((nr, nc))
+        if state["board"][current_row][current_col] == 0:
+            for neighbor_row, neighbor_col in neighbors(
+                current_row,
+                current_col,
+            ):
+                if (
+                    not state["revealed"][neighbor_row][neighbor_col]
+                    and state["board"][neighbor_row][neighbor_col] != "M"
+                ):
+                    pending.append((neighbor_row, neighbor_col))
 
     safe_revealed = sum(
-        revealed[r][c] and board[r][c] != "M"
-        for r in range(ROWS)
-        for c in range(COLS)
+        state["revealed"][revealed_row][revealed_col]
+        and state["board"][revealed_row][revealed_col] != "M"
+        for revealed_row in range(ROWS)
+        for revealed_col in range(COLS)
     )
 
     if safe_revealed == ROWS * COLS - MINES:
         state["status"] = "won"
         state["wins"] += 1
-        return "🏆 ¡Victoria! Has descubierto todas las casillas seguras."
 
-    return "✅ Jugada registrada correctamente."
+
+def cell_link(row, col):
+    if (
+        type(row) is not int
+        or type(col) is not int
+        or not (0 <= row < ROWS and 0 <= col < COLS)
+    ):
+        raise ValueError("Coordinate outside the board.")
+
+    coordinate = f"{chr(65 + col)}{row + 1}"
+    title = quote(f"minesweeper:{coordinate}", safe="")
+    body = quote(
+        f"Community move: reveal {coordinate}.",
+        safe="",
+    )
+
+    return (
+        f"[🟦]"
+        f"(https://github.com/{REPO}/issues/new"
+        f"?title={title}&body={body})"
+    )
 
 
 def render_markdown(state):
-    board = state["board"]
-    revealed = state["revealed"]
+    validate_state(state)
+
+    status_text = {
+        "playing": (
+            "🟢 **Shared game in progress** "
+            "· Select a cell to play."
+        ),
+        "won": (
+            "🏆 **Community victory!** "
+            "· Start a new game below."
+        ),
+        "lost": (
+            "💥 **Game over** "
+            "· A mine was revealed. Start a new game below."
+        ),
+    }[state["status"]]
 
     lines = [
-        "### 💣 Buscaminas comunitario",
+        START_MARKER,
+        '<div align="center">',
         "",
-        f"**Estado:** {state['status']}  ",
-        f"**Último jugador:** {state['last_player']}  ",
-        f"**Victorias:** {state['wins']} · **Derrotas:** {state['losses']}",
+        status_text + "<br>",
+        (
+            f"<sub>Victories: <b>{state['wins']}</b>"
+            f" · Defeats: <b>{state['losses']}</b>"
+            f" · Last player: <b>{state['last_player']}</b></sub>"
+        ),
         "",
-        "Selecciona una casilla creando un Issue con el formato "
-        "`minesweeper:A1`.",
-        "",
-        "|   | A | B | C | D | E | F |",
-        "|---|---|---|---|---|---|---|"
+        "| | A | B | C | D | E | F |",
+        "| :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
 
     for row in range(ROWS):
-        cells = []
+        cells = [f"**{row + 1}**"]
 
         for col in range(COLS):
-            if revealed[row][col]:
-                value = board[row][col]
+            value = state["board"][row][col]
 
-                if value == "M":
-                    symbol = "💥"
-                elif value == 0:
-                    symbol = "⬜"
-                else:
-                    symbol = str(value)
+            if state["revealed"][row][col]:
+                symbol = (
+                    "💣"
+                    if value == "M"
+                    else NUM_EMOJIS[value]
+                )
+            elif state["status"] == "lost" and value == "M":
+                symbol = "💣"
+            elif state["status"] == "won":
+                symbol = NUM_EMOJIS[value]
             else:
-                symbol = "⬛"
+                symbol = cell_link(row, col)
 
             cells.append(symbol)
 
-        lines.append(
-            f"| {row + 1} | " + " | ".join(cells) + " |"
-        )
+        lines.append("| " + " | ".join(cells) + " |")
+
+    reset_title = quote("minesweeper:reset", safe="")
+
+    lines.extend([
+        "",
+        (
+            "[![New game]"
+            "(https://img.shields.io/badge/↻_New_Game-161B22"
+            "?style=flat-square&labelColor=D29922)"
+            f"(https://github.com/{REPO}/issues/new"
+            f"?title={reset_title})"
+        ),
+        "",
+        "</div>",
+        END_MARKER,
+    ])
 
     return "\n".join(lines)
 
 
-def update_readme(state):
-    if not README_FILE.exists():
-        raise FileNotFoundError("No se encontró README.md.")
+def update_readme(block, path=None):
+    target = Path(path or README_FILE)
 
-    content = README_FILE.read_text(encoding="utf-8")
+    if not target.is_file():
+        raise FileNotFoundError("README.md was not found.")
+
+    content = target.read_text(encoding="utf-8")
 
     if content.count(START_MARKER) != 1:
-        raise ValueError("Marcador START inexistente o duplicado.")
+        raise ValueError(
+            "START marker must appear exactly once."
+        )
 
     if content.count(END_MARKER) != 1:
-        raise ValueError("Marcador END inexistente o duplicado.")
+        raise ValueError(
+            "END marker must appear exactly once."
+        )
 
-    start = content.index(START_MARKER) + len(START_MARKER)
+    start = content.index(START_MARKER)
     end = content.index(END_MARKER)
 
-    if start > end:
-        raise ValueError("Los marcadores están desordenados.")
+    if end < start:
+        raise ValueError("Minesweeper markers are out of order.")
 
-    replacement = "\n\n" + render_markdown(state) + "\n\n"
+    if (
+        not block.startswith(START_MARKER)
+        or not block.endswith(END_MARKER)
+    ):
+        raise ValueError("Rendered block has invalid boundaries.")
 
-    updated = content[:start] + replacement + content[end:]
+    updated = (
+        content[:start]
+        + block
+        + content[end + len(END_MARKER):]
+    )
 
-    if updated != content:
-        README_FILE.write_text(updated, encoding="utf-8")
+    temporary_name = None
+
+    try:
+        with tempfile.NamedTemporaryFile(
+            "w",
+            encoding="utf-8",
+            dir=target.parent,
+            delete=False,
+        ) as temporary_file:
+            temporary_name = temporary_file.name
+            temporary_file.write(updated)
+            temporary_file.flush()
+            os.fsync(temporary_file.fileno())
+
+        os.replace(temporary_name, target)
+    finally:
+        if temporary_name and os.path.exists(temporary_name):
+            os.unlink(temporary_name)
+
+
+def api_get(url, token):
+    request = Request(
+        url,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "community-minesweeper",
+        },
+    )
+
+    try:
+        with urlopen(request, timeout=30) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except (HTTPError, URLError, TimeoutError) as error:
+        raise RuntimeError(
+            "GitHub API queue read failed; Issues remain open."
+        ) from error
+
+
+def pending_issues(token):
+    issues = []
+    page = 1
+
+    while True:
+        batch = api_get(
+            (
+                "https://api.github.com/repos/"
+                f"{REPO}/issues"
+                "?state=open&per_page=100"
+                f"&page={page}"
+            ),
+            token,
+        )
+
+        if not batch:
+            break
+
+        for issue in batch:
+            if "pull_request" in issue:
+                continue
+
+            title = issue.get("title")
+
+            if (
+                isinstance(title, str)
+                and title.lower().startswith("minesweeper:")
+            ):
+                issues.append(issue)
+
+        if len(batch) < 100:
+            break
+
+        page += 1
+
+    return sorted(issues, key=lambda issue: issue["number"])
 
 
 def main():
-    if not os.environ.get("GITHUB_TOKEN"):
-        raise RuntimeError("Falta GITHUB_TOKEN.")
+    token = os.getenv("GITHUB_TOKEN")
 
-    issue_title = os.environ.get("ISSUE_TITLE", "").strip()
-    issue_author = os.environ.get("ISSUE_AUTHOR", "Desconocido")
-    issue_number = os.environ.get("ISSUE_NUMBER", "")
-
-    state = load_state()
-
-    if issue_number:
-        try:
-            issue_number = int(issue_number)
-        except ValueError as error:
-            raise ValueError("Número de Issue inválido.") from error
-
-        if issue_number in state["processed_issues"]:
-            return
-
-    if issue_title.lower() == "minesweeper:reset":
-        state = new_game(
-            wins=state["wins"],
-            losses=state["losses"]
+    if not token:
+        raise RuntimeError(
+            "GITHUB_TOKEN is required to read the open Issue queue."
         )
-        message = "🔄 Partida reiniciada."
 
-    else:
-        match = COORDINATE_PATTERN.fullmatch(issue_title)
+    processed = []
+    rejected = []
 
-        if not match:
-            raise ValueError("Formato inválido. Usa minesweeper:A1.")
+    with state_lock():
+        state = load_state()
 
-        coordinate = match.group(1).upper()
+        for issue in pending_issues(token):
+            issue_number = issue["number"]
 
-        col = ord(coordinate[0]) - ord("A")
-        row = int(coordinate[1]) - 1
+            if issue_number in state["processed_issues"]:
+                processed.append(issue_number)
+                continue
 
-        message = reveal(state, row, col)
+            title = issue["title"].strip()
 
-    state["last_player"] = issue_author
+            if title.lower() == "minesweeper:reset":
+                state = new_game(
+                    wins=state["wins"],
+                    losses=state["losses"],
+                )
+            else:
+                match = COORDINATE_PATTERN.fullmatch(title)
 
-    if issue_number:
-        state["processed_issues"].append(issue_number)
-        state["processed_issues"] = state["processed_issues"][-500:]
+                if not match:
+                    rejected.append(issue_number)
+                    continue
 
-    save_state(state)
-    update_readme(state)
+                coordinate = match.group(1).upper()
+                row = int(coordinate[1]) - 1
+                col = ord(coordinate[0]) - ord("A")
 
-    print(message)
+                try:
+                    reveal(state, row, col)
+                except ValueError:
+                    rejected.append(issue_number)
+                    continue
+
+                author = issue.get("user", {}).get("login", "")
+
+                if re.fullmatch(
+                    r"[A-Za-z0-9-]{1,39}",
+                    author,
+                ):
+                    state["last_player"] = author
+
+            state["processed_issues"].append(issue_number)
+            processed.append(issue_number)
+            save_state(state)
+
+        if not STATE_FILE.exists():
+            save_state(state)
+
+        update_readme(render_markdown(state))
+
+    output = os.getenv("GITHUB_OUTPUT")
+
+    if output:
+        with open(output, "a", encoding="utf-8") as output_file:
+            output_file.write(
+                "processed="
+                + json.dumps(processed)
+                + "\n"
+            )
+            output_file.write(
+                "rejected="
+                + json.dumps(rejected)
+                + "\n"
+            )
+
+    print(
+        "Minesweeper queue processed "
+        f"{len(processed)} accepted and "
+        f"{len(rejected)} rejected moves "
+        "without logging private board data."
+    )
 
 
 if __name__ == "__main__":
     main()
-# CONTENIDO PENDIENTE
