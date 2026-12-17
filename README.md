@@ -6,22 +6,55 @@
 
 <!-- PONG:START -->
 
-<img src="https://raw.githubusercontent.com/WilfredoAM22/WilfredoAM22/main/assets/pong.svg?v=1" alt="Tablero Pong de WilfredoAM22">
+<sub><code>04 / ARCADE MODE</code></sub><br>
+<sub><code>PLAYER 01 · SYSTEM ONLINE</code></sub>
 
-[▲ SUBIR](https://github.com/WilfredoAM22/WilfredoAM22/issues/new?title=pong%7Cup&body=Pulsa%20Submit%20new%20issue%20sin%20cambiar%20el%20t%C3%ADtulo) · [● QUIETO](https://github.com/WilfredoAM22/WilfredoAM22/issues/new?title=pong%7Cstay&body=Pulsa%20Submit%20new%20issue%20sin%20cambiar%20el%20t%C3%ADtulo) · [▼ BAJAR](https://github.com/WilfredoAM22/WilfredoAM22/issues/new?title=pong%7Cdown&body=Pulsa%20Submit%20new%20issue%20sin%20cambiar%20el%20t%C3%ADtulo)
+<h1 align="center"><img src="https://raw.githubusercontent.com/WilfredoAM22/WilfredoAM22/main/assets/pong-title.svg" alt="PONG" width="280"></h1>
 
-Marcador: <b>0 - 0</b> · Último movimiento: <b>▲ SUBIR</b> por <b>@WilfredoAM22</b>
-Récord: visitantes <b>0</b> · CPU <b>0</b>
+<sub><code>&gt; PONG --INTERACTIVE · DISPLAY 01</code></sub>
+
+<table align="center" width="100%" border="1" cellpadding="12" cellspacing="0">
+<tr>
+<td align="left"><sub><code>ARCADE DISPLAY / ORIGINAL SVG</code></sub></td>
+<td align="right"><sub><code>800 × 400</code></sub></td>
+</tr>
+<tr><td colspan="2" align="center" bgcolor="#070F18">
+<img src="https://raw.githubusercontent.com/WilfredoAM22/WilfredoAM22/main/assets/pong.svg?v=1" alt="Tablero Pong de WilfredoAM22" width="800">
+</td></tr>
+</table>
+
+<table align="center" width="100%" border="1" cellpadding="8" cellspacing="0">
+<tr><th colspan="3" align="center"><sub><code>INPUT / MOVIMIENTO DE PALETA IZQUIERDA</code></sub></th></tr>
+<tr>
+<td align="center" bgcolor="#24334A"><a href="https://github.com/WilfredoAM22/WilfredoAM22/issues/new?title=pong%7Cup&amp;body=Pulsa%20Submit%20new%20issue%20sin%20cambiar%20el%20t%C3%ADtulo"><kbd>▲</kbd><br><strong>SUBIR</strong></a></td>
+<td align="center" bgcolor="#24334A"><a href="https://github.com/WilfredoAM22/WilfredoAM22/issues/new?title=pong%7Cstay&amp;body=Pulsa%20Submit%20new%20issue%20sin%20cambiar%20el%20t%C3%ADtulo"><kbd>●</kbd><br><strong>QUIETO</strong></a></td>
+<td align="center" bgcolor="#24334A"><a href="https://github.com/WilfredoAM22/WilfredoAM22/issues/new?title=pong%7Cdown&amp;body=Pulsa%20Submit%20new%20issue%20sin%20cambiar%20el%20t%C3%ADtulo"><kbd>▼</kbd><br><strong>BAJAR</strong></a></td>
+</tr>
+</table>
+
+<table align="center" width="100%" border="1" cellpadding="8" cellspacing="0">
+<tr><th align="center"><sub><code>OUTPUT / SCOREBOARD</code></sub></th></tr>
+<tr><td align="left" bgcolor="#16202F">
+<code>&gt; SCORE VISITANTES 0 : CPU 0 | LAST ▲ SUBIR @WilfredoAM22</code><br>
+<code>&gt; RECORD VISITANTES 0 : CPU 0</code>
+</td></tr>
+</table>
 
 <!-- PONG:END -->
 
 <details>
-<summary>Cómo se juega</summary>
+<summary><code>Cómo se juega</code></summary>
+
+<div align="left">
+
+<sub><code>HOW TO PLAY</code></sub>
 
 1. Controlas la paleta izquierda.
 2. Pulsa ▲, ● o ▼ para abrir un Issue ya escrito y envíalo sin cambiar el título; hace falta una cuenta de GitHub.
 3. Una Action mueve la paleta, simula 8 pasos, actualiza el tablero en 1-2 minutos y cierra el Issue.
 4. Gana quien llegue a 7 puntos y se suma al récord.
+
+</div>
 
 </details>
 

@@ -228,30 +228,67 @@ def render_readme_block(
         f"https://raw.githubusercontent.com/{repo}/{image_branch}/assets/pong.svg"
         f"?v={state['turn']}"
     )
+    title_url = (
+        f"https://raw.githubusercontent.com/{repo}/{image_branch}/assets/pong-title.svg"
+    )
     action_links = []
     for action in ("up", "stay", "down"):
         title = quote(f"pong|{action}", safe="")
         body = quote(ACTION_BODY, safe="")
         url = f"https://github.com/{repo}/issues/new?title={title}&body={body}"
-        action_links.append(f"[{ACTION_LABELS[action]}]({url})")
+        icon, label = ACTION_LABELS[action].split(" ", 1)
+        action_links.append(
+            f'<td align="center" bgcolor="#24334A">'
+            f'<a href="{html.escape(url, quote=True)}">'
+            f"<kbd>{icon}</kbd><br><strong>{label}</strong></a></td>"
+        )
 
     last_action = ACTION_LABELS[state["last_move"]]
     author = html.escape(state["last_author"], quote=True)
     lines = [
         START_MARKER,
         "",
-        f'<img src="{image_url}" alt="Tablero Pong de WilfredoAM22">',
+        "<sub><code>04 / ARCADE MODE</code></sub><br>",
+        "<sub><code>PLAYER 01 · SYSTEM ONLINE</code></sub>",
         "",
-        " · ".join(action_links),
+        f'<h1 align="center"><img src="{title_url}" alt="PONG" width="280"></h1>',
         "",
+        "<sub><code>&gt; PONG --INTERACTIVE · DISPLAY 01</code></sub>",
+        "",
+        '<table align="center" width="100%" border="1" cellpadding="12" cellspacing="0">',
+        "<tr>",
+        '<td align="left"><sub><code>ARCADE DISPLAY / ORIGINAL SVG</code></sub></td>',
+        '<td align="right"><sub><code>800 × 400</code></sub></td>',
+        "</tr>",
+        '<tr><td colspan="2" align="center" bgcolor="#070F18">',
+        f'<img src="{image_url}" alt="Tablero Pong de WilfredoAM22" width="800">',
+        "</td></tr>",
+        "</table>",
+        "",
+        '<table align="center" width="100%" border="1" cellpadding="8" cellspacing="0">',
+        '<tr><th colspan="3" align="center"><sub><code>'
+        "INPUT / MOVIMIENTO DE PALETA IZQUIERDA"
+        "</code></sub></th></tr>",
+        "<tr>",
+        *action_links,
+        "</tr>",
+        "</table>",
+        "",
+        '<table align="center" width="100%" border="1" cellpadding="8" cellspacing="0">',
+        '<tr><th align="center"><sub><code>OUTPUT / SCOREBOARD'
+        "</code></sub></th></tr>",
+        '<tr><td align="left" bgcolor="#16202F">',
         (
-            f"Marcador: <b>{state['score_player']} - {state['score_cpu']}</b>"
-            f" · Último movimiento: <b>{last_action}</b> por <b>@{author}</b>"
+            "<code>&gt; SCORE VISITANTES "
+            f"{state['score_player']} : CPU {state['score_cpu']} | "
+            f"LAST {last_action} @{author}</code><br>"
         ),
         (
-            "Récord: visitantes <b>"
-            f"{state['wins_player']}</b> · CPU <b>{state['wins_cpu']}</b>"
+            "<code>&gt; RECORD VISITANTES "
+            f"{state['wins_player']} : CPU {state['wins_cpu']}</code>"
         ),
+        "</td></tr>",
+        "</table>",
         "",
         END_MARKER,
     ]

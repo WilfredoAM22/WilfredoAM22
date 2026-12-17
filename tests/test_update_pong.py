@@ -94,6 +94,15 @@ class UpdatePongTests(unittest.TestCase):
         self.assertIn("raw.githubusercontent.com/WilfredoAM22/WilfredoAM22/main/assets/pong.svg?v=0", updated)
         self.assertIn("title=pong%7Cup", updated)
         self.assertIn("Pulsa%20Submit%20new%20issue", updated)
+        self.assertIn("04 / ARCADE MODE", replacement)
+        self.assertIn("PLAYER 01 · SYSTEM ONLINE", replacement)
+        self.assertIn("assets/pong-title.svg", replacement)
+        self.assertIn("&gt; PONG --INTERACTIVE · DISPLAY 01", replacement)
+        self.assertIn("INPUT / MOVIMIENTO DE PALETA IZQUIERDA", replacement)
+        self.assertIn("<kbd>▲</kbd>", replacement)
+        self.assertIn("OUTPUT / SCOREBOARD", replacement)
+        self.assertIn("&gt; SCORE VISITANTES 0 : CPU 0 | LAST ", replacement)
+        self.assertIn("&gt; RECORD VISITANTES 0 : CPU 0", replacement)
         self.assertNotIn("<!-- PONG:END -->\n<!-- PONG:END -->", updated)
 
         with self.assertRaisesRegex(ValueError, "marcadores"):

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1510" viewBox="0 0 390 1510">
+  <metadata id="design-tokens">
+    Colors: #0F1319 #070F18 #16202F #24334A #59C7F7 #E6EEF6 #97A9BE #34445A.
+    Typography: Azeret Mono, JetBrains Mono, Space Mono.
+    Figma import: named groups are editable sections and reusable control references.
+  </metadata>
+  <metadata id="original-pong-asset">https://raw.githubusercontent.com/WilfredoAM22/WilfredoAM22/main/assets/pong.svg?v=1 — embedded unchanged for preview.</metadata>
+  <rect id="canvas-background" width="390" height="1510" fill="#0F1319"/>
+
+  <g id="portfolio-terminal-header-mobile">
+    <rect id="header-panel" x="18" y="22" width="354" height="88" rx="8" fill="#59C7F7"/>
+    <rect id="terminal-mark-background" x="30" y="40" width="50" height="52" rx="4" fill="#070F18"/>
+    <text id="terminal-mark" x="40" y="74" fill="#59C7F7" font-size="21" font-weight="700" font-family="'JetBrains Mono', monospace">&gt;_</text>
+    <text id="profile-name" x="91" y="60" fill="#070F18" font-size="15" font-weight="700" letter-spacing="1.2" font-family="'Azeret Mono', monospace">WILFREDO A. MARIANO</text>
+    <text id="profile-role" x="92" y="83" fill="#070F18" font-size="9" letter-spacing="1.1" font-family="'Space Mono', monospace">SOFTWARE DEVELOPER · BACKEND</text>
+  </g>
+
+  <g id="arcade-section-heading-mobile">
+    <text id="section-number" x="24" y="153" fill="#59C7F7" font-size="12" font-weight="700" letter-spacing="1.4" font-family="'Azeret Mono', monospace">04 / ARCADE MODE</text>
+    <circle id="online-led" cx="30" cy="178" r="4" fill="#59C7F7"/>
+    <text id="player-online-status" x="42" y="182" fill="#97A9BE" font-size="9" letter-spacing="0.8" font-family="'Space Mono', monospace">PLAYER 01 · SYSTEM ONLINE</text>
+    <text id="pong-title" x="22" y="247" fill="#59C7F7" font-size="54" font-weight="700" letter-spacing="5" font-family="'JetBrains Mono', monospace">PONG</text>
+    <text id="pong-terminal-command" x="25" y="278" fill="#E6EEF6" font-size="10" letter-spacing="0.1" font-family="'JetBrains Mono', monospace">&gt; PONG --INTERACTIVE · DISPLAY 01</text>
+  </g>
+
+  <g id="arcade-screen-cabinet-mobile">
+    <rect id="cabinet-shell" x="18" y="310" width="354" height="258" rx="12" fill="#16202F" stroke="#34445A" stroke-width="1.5"/>
+    <text id="cabinet-screen-label" x="32" y="337" fill="#97A9BE" font-size="8" letter-spacing="0.9" font-family="'Space Mono', monospace">ARCADE DISPLAY / ORIGINAL SVG</text>
+    <text id="cabinet-resolution" x="358" y="337" text-anchor="end" fill="#97A9BE" font-size="8" letter-spacing="0.7" font-family="'Space Mono', monospace">800 × 400</text>
+    <rect id="screen-bezel" x="30" y="350" width="330" height="194" rx="7" fill="#24334A" stroke="#34445A" stroke-width="1"/>
+    <rect id="screen-inset" x="34" y="366" width="322" height="161" fill="#070F18"/>
+    <image id="original-pong-svg-slot" x="34" y="366" width="322" height="161" preserveAspectRatio="xMidYMid meet" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgODAwIDQwMCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KICA8ZGVmcz4KICAgIDxjbGlwUGF0aCBpZD0iYm9hcmRDbGlwIj48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNzk4IiBoZWlnaHQ9IjM5OCIvPjwvY2xpcFBhdGg+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI4MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjMEQxMTE3Ii8+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI2JvYXJkQ2xpcCkiPgogICAgPGxpbmUgeDE9IjQwMCIgeTE9IjAiIHgyPSI0MDAiIHkyPSI0MDAiIHN0cm9rZT0iI0U2RURGMyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI4IDEwIi8+CiAgICA8cmVjdCB4PSIzNDYiIHk9IjMyIiB3aWR0aD0iMTYiIGhlaWdodD0iNCIgZmlsbD0iIzNGQjk1MCIvPjxyZWN0IHg9IjM2MiIgeT0iMzYiIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjM0ZCOTUwIi8+PHJlY3QgeD0iMzYyIiB5PSI1NCIgd2lkdGg9IjQiIGhlaWdodD0iMTQiIGZpbGw9IiMzRkI5NTAiLz48cmVjdCB4PSIzNDYiIHk9IjY4IiB3aWR0aD0iMTYiIGhlaWdodD0iNCIgZmlsbD0iIzNGQjk1MCIvPjxyZWN0IHg9IjM0MiIgeT0iNTQiIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjM0ZCOTUwIi8+PHJlY3QgeD0iMzQyIiB5PSIzNiIgd2lkdGg9IjQiIGhlaWdodD0iMTQiIGZpbGw9IiMzRkI5NTAiLz4KICAgIDxyZWN0IHg9IjQzOCIgeT0iMzIiIHdpZHRoPSIxNiIgaGVpZ2h0PSI0IiBmaWxsPSIjRDI5OTIyIi8+PHJlY3QgeD0iNDU0IiB5PSIzNiIgd2lkdGg9IjQiIGhlaWdodD0iMTQiIGZpbGw9IiNEMjk5MjIiLz48cmVjdCB4PSI0NTQiIHk9IjU0IiB3aWR0aD0iNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI0QyOTkyMiIvPjxyZWN0IHg9IjQzOCIgeT0iNjgiIHdpZHRoPSIxNiIgaGVpZ2h0PSI0IiBmaWxsPSIjRDI5OTIyIi8+PHJlY3QgeD0iNDM0IiB5PSI1NCIgd2lkdGg9IjQiIGhlaWdodD0iMTQiIGZpbGw9IiNEMjk5MjIiLz48cmVjdCB4PSI0MzQiIHk9IjM2IiB3aWR0aD0iNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI0QyOTkyMiIvPgogICAgPHJlY3QgeD0iMzIiIHk9IjE0NCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjY0IiBmaWxsPSIjRTZFREYzIj48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJ5IiB2YWx1ZXM9IjE2ODsxNDQ7MTQ0IiBrZXlUaW1lcz0iMDswLjA0MDU0MTsxIiBjYWxjTW9kZT0ibGluZWFyIiBkdXI9IjMuN3MiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+PC9yZWN0PgogICAgPHJlY3QgeD0iNzU2IiB5PSIxNjgiIHdpZHRoPSIxMiIgaGVpZ2h0PSI2NCIgZmlsbD0iI0U2RURGMyI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ieSIgdmFsdWVzPSIxNjg7MTY4OzE2ODsxNjg7MTY4OzE2ODsxNjg7MTY4OzE2ODsxNjgiIGtleVRpbWVzPSIwOzAuMDQwNTQxOzAuMDgxMDgxOzAuMTIxNjIyOzAuMTYyMTYyOzAuMjAyNzAzOzAuMjQzMjQzOzAuMjgzNzg0OzAuMzI0MzI0OzEiIGNhbGNNb2RlPSJsaW5lYXIiIGR1cj0iMy43cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48L3JlY3Q+CiAgICA8cmVjdCB4PSIzNTQuMTIwNzk5IiB5PSIxOTAuODkzNjY1IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIGZpbGw9IiNFNkVERjMiPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9IngiIHZhbHVlcz0iMzk0OzM4OS4wMTUxOzM4NC4wMzAyOzM3OS4wNDUzOzM3NC4wNjAzOTk7MzY5LjA3NTQ5OTszNjQuMDkwNTk5OzM1OS4xMDU2OTk7MzU0LjEyMDc5OTszNTQuMTIwNzk5IiBrZXlUaW1lcz0iMDswLjA0MDU0MTswLjA4MTA4MTswLjEyMTYyMjswLjE2MjE2MjswLjIwMjcwMzswLjI0MzI0MzswLjI4Mzc4NDswLjMyNDMyNDsxIiBjYWxjTW9kZT0ibGluZWFyIiBkdXI9IjMuN3MiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ieSIgdmFsdWVzPSIxOTQ7MTkzLjYxMTcwODsxOTMuMjIzNDE2OzE5Mi44MzUxMjQ7MTkyLjQ0NjgzMzsxOTIuMDU4NTQxOzE5MS42NzAyNDk7MTkxLjI4MTk1NzsxOTAuODkzNjY1OzE5MC44OTM2NjUiIGtleVRpbWVzPSIwOzAuMDQwNTQxOzAuMDgxMDgxOzAuMTIxNjIyOzAuMTYyMTYyOzAuMjAyNzAzOzAuMjQzMjQzOzAuMjgzNzg0OzAuMzI0MzI0OzEiIGNhbGNNb2RlPSJsaW5lYXIiIGR1cj0iMy43cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48L3JlY3Q+CiAgPC9nPgogIDxyZWN0IHg9IjAuNSIgeT0iMC41IiB3aWR0aD0iNzk5IiBoZWlnaHQ9IjM5OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzAzNjNEIiBzdHJva2Utd2lkdGg9IjEiLz4KPC9zdmc+Cg==" aria-label="Original Pong SVG, unchanged"/>
+    <circle id="cabinet-power-led" cx="348" cy="555" r="3" fill="#59C7F7"/>
+    <text id="cabinet-power-label" x="338" y="558" text-anchor="end" fill="#97A9BE" font-size="6" letter-spacing="0.7" font-family="'Space Mono', monospace">POWER</text>
+  </g>
+
+  <g id="arcade-controls-panel-mobile">
+    <rect id="controls-panel-background" x="18" y="588" width="354" height="202" rx="10" fill="#16202F" stroke="#34445A" stroke-width="1.2"/>
+    <text id="controls-panel-title" x="32" y="619" fill="#59C7F7" font-size="10" font-weight="700" letter-spacing="0.6" font-family="'Azeret Mono', monospace">INPUT / MOVIMIENTO DE PALETA IZQUIERDA</text>
+
+    <g id="component-control-up-hover-reference" aria-label="Control SUBIR, hover visual de referencia">
+      <rect id="control-up-surface" x="30" y="638" width="100" height="112" rx="7" fill="#24334A" stroke="#59C7F7" stroke-width="1.7"/>
+      <path id="control-up-hover-underline" d="M40 739H120" stroke="#59C7F7" stroke-width="2"/>
+      <text id="control-up-icon" x="80" y="688" text-anchor="middle" fill="#59C7F7" font-size="25" font-family="'JetBrains Mono', monospace">▲</text>
+      <text id="control-up-label" x="80" y="721" text-anchor="middle" fill="#E6EEF6" font-size="10" font-weight="700" letter-spacing="0.8" font-family="'Azeret Mono', monospace">SUBIR</text>
+      <text id="control-up-state" x="122" y="650" text-anchor="end" fill="#97A9BE" font-size="5.5" letter-spacing="0.4" font-family="'Space Mono', monospace">HOVER</text>
+    </g>
+
+    <g id="component-control-stay" aria-label="Control QUIETO">
+      <rect id="control-stay-surface" x="145" y="638" width="100" height="112" rx="7" fill="#24334A" stroke="#34445A" stroke-width="1.2"/>
+      <text id="control-stay-icon" x="195" y="688" text-anchor="middle" fill="#E6EEF6" font-size="24" font-family="'JetBrains Mono', monospace">●</text>
+      <text id="control-stay-label" x="195" y="721" text-anchor="middle" fill="#E6EEF6" font-size="10" font-weight="700" letter-spacing="0.8" font-family="'Azeret Mono', monospace">QUIETO</text>
+    </g>
+
+    <g id="component-control-down" aria-label="Control BAJAR">
+      <rect id="control-down-surface" x="260" y="638" width="100" height="112" rx="7" fill="#24334A" stroke="#34445A" stroke-width="1.2"/>
+      <text id="control-down-icon" x="310" y="688" text-anchor="middle" fill="#E6EEF6" font-size="25" font-family="'JetBrains Mono', monospace">▼</text>
+      <text id="control-down-label" x="310" y="721" text-anchor="middle" fill="#E6EEF6" font-size="10" font-weight="700" letter-spacing="0.8" font-family="'Azeret Mono', monospace">BAJAR</text>
+    </g>
+  </g>
+
+  <g id="arcade-score-panel-mobile">
+    <rect id="score-panel-background" x="18" y="810" width="354" height="184" rx="10" fill="#16202F" stroke="#34445A" stroke-width="1.2"/>
+    <text id="score-panel-title" x="32" y="841" fill="#59C7F7" font-size="10" font-weight="700" letter-spacing="0.8" font-family="'Azeret Mono', monospace">OUTPUT / SCOREBOARD</text>
+    <circle id="score-status-led" cx="346" cy="836" r="4" fill="#59C7F7"/>
+    <text id="score-line-first" x="32" y="879" fill="#E6EEF6" font-size="10.5" font-family="'JetBrains Mono', monospace">&gt; SCORE VISITANTES 0 : CPU 0 |</text>
+    <text id="score-line-second" x="32" y="900" fill="#E6EEF6" font-size="10.5" font-family="'JetBrains Mono', monospace">LAST ▲ SUBIR @WilfredoAM22</text>
+    <line id="score-separator" x1="32" y1="919" x2="358" y2="919" stroke="#34445A" stroke-width="1"/>
+    <text id="record-line" x="32" y="950" fill="#97A9BE" font-size="10.5" font-family="'JetBrains Mono', monospace">&gt; RECORD VISITANTES 0 : CPU 0</text>
+    <text id="score-panel-footnote" x="32" y="976" fill="#97A9BE" font-size="7" letter-spacing="0.8" font-family="'Space Mono', monospace">ISSUE INPUT / STATE PERSISTED</text>
+  </g>
+
+  <g id="how-to-play-panel-mobile">
+    <rect id="instructions-background" x="18" y="1014" width="354" height="464" rx="10" fill="#16202F" stroke="#34445A" stroke-width="1.2"/>
+    <text id="instructions-title" x="32" y="1048" fill="#59C7F7" font-size="11" font-weight="700" letter-spacing="1.1" font-family="'Azeret Mono', monospace">HOW TO PLAY</text>
+    <line id="instructions-title-rule" x1="32" y1="1064" x2="358" y2="1064" stroke="#34445A" stroke-width="1"/>
+
+    <text id="step-01-number" x="34" y="1102" fill="#59C7F7" font-size="10" font-family="'JetBrains Mono', monospace">01</text>
+    <text id="step-01-copy" x="68" y="1102" fill="#E6EEF6" font-size="11" font-family="'Space Mono', monospace">Controlas la paleta izquierda.</text>
+
+    <text id="step-02-number" x="34" y="1147" fill="#59C7F7" font-size="10" font-family="'JetBrains Mono', monospace">02</text>
+    <text id="step-02-copy" x="68" y="1147" xml:space="preserve" fill="#E6EEF6" font-size="10.5" font-family="'Space Mono', monospace">
+      <tspan x="68" dy="0">Pulsa ▲, ● o ▼ para abrir un</tspan>
+      <tspan x="68" dy="20">Issue ya escrito y envíalo sin</tspan>
+      <tspan x="68" dy="20">cambiar el título; hace falta una</tspan>
+      <tspan x="68" dy="20">cuenta de GitHub.</tspan>
+    </text>
+
+    <text id="step-03-number" x="34" y="1256" fill="#59C7F7" font-size="10" font-family="'JetBrains Mono', monospace">03</text>
+    <text id="step-03-copy" x="68" y="1256" xml:space="preserve" fill="#E6EEF6" font-size="10.5" font-family="'Space Mono', monospace">
+      <tspan x="68" dy="0">Una Action mueve la paleta,</tspan>
+      <tspan x="68" dy="20">simula 8 pasos, actualiza el</tspan>
+      <tspan x="68" dy="20">tablero en 1-2 minutos y cierra</tspan>
+      <tspan x="68" dy="20">el Issue.</tspan>
+    </text>
+
+    <text id="step-04-number" x="34" y="1365" fill="#59C7F7" font-size="10" font-family="'JetBrains Mono', monospace">04</text>
+    <text id="step-04-copy" x="68" y="1365" xml:space="preserve" fill="#E6EEF6" font-size="10.5" font-family="'Space Mono', monospace">
+      <tspan x="68" dy="0">Gana quien llegue a 7 puntos y</tspan>
+      <tspan x="68" dy="20">se suma al récord.</tspan>
+    </text>
+
+    <line id="instructions-footer-rule" x1="32" y1="1427" x2="358" y2="1427" stroke="#34445A" stroke-width="1"/>
+    <text id="instructions-footer" x="32" y="1453" fill="#97A9BE" font-size="7" letter-spacing="0.8" font-family="'Space Mono', monospace">PLAYER 01 / READY FOR NEXT TURN</text>
+  </g>
+</svg>
