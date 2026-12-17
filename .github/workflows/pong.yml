@@ -1,0 +1,84 @@
+name: Pong por turnos
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: pong-turn
+  cancel-in-progress: false
+
+jobs:
+  turn:
+    if: startsWith(github.event.issue.title, 'pong|')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ejecutar pruebas
+        run: python -m unittest discover -s tests -t .
+
+      - name: Procesar turno
+        id: turn
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          PONG_REPO: ${{ github.repository }}
+          PONG_BRANCH: ${{ github.event.repository.default_branch }}
+          PONG_COMMENT_FILE: ${{ runner.temp }}/pong-comment.txt
+        run: python scripts/update_pong.py
+
+      - name: Guardar y publicar cambios
+        env:
+          PONG_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- README.md assets/pong.svg data/pong-state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar turno de Pong"
+            git push origin "HEAD:${PONG_BRANCH}"
+          fi
+
+      - name: Comentar y cerrar Issue
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          PONG_COMMENT_FILE: ${{ runner.temp }}/pong-comment.txt
+          PONG_VALID: ${{ steps.turn.outputs.valid }}
+        with:
+          script: |
+            const fs = require('node:fs');
+            let body = 'No se pudo completar el turno de Pong.';
+            try {
+              const comment = fs.readFileSync(process.env.PONG_COMMENT_FILE, 'utf8').trim();
+              if (comment) body = comment;
+            } catch {}
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });
+
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+              state_reason: process.env.PONG_VALID === 'true' ? 'completed' : 'not_planned',
+            });

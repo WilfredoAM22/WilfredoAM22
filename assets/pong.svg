@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" shape-rendering="crispEdges">
+  <defs>
+    <clipPath id="boardClip"><rect x="1" y="1" width="798" height="398"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="800" height="400" fill="#0D1117"/>
+  <g clip-path="url(#boardClip)">
+    <line x1="400" y1="0" x2="400" y2="400" stroke="#E6EDF3" stroke-width="2" stroke-dasharray="8 10"/>
+    <rect x="346" y="32" width="16" height="4" fill="#3FB950"/><rect x="362" y="36" width="4" height="14" fill="#3FB950"/><rect x="362" y="54" width="4" height="14" fill="#3FB950"/><rect x="346" y="68" width="16" height="4" fill="#3FB950"/><rect x="342" y="54" width="4" height="14" fill="#3FB950"/><rect x="342" y="36" width="4" height="14" fill="#3FB950"/>
+    <rect x="438" y="32" width="16" height="4" fill="#D29922"/><rect x="454" y="36" width="4" height="14" fill="#D29922"/><rect x="454" y="54" width="4" height="14" fill="#D29922"/><rect x="438" y="68" width="16" height="4" fill="#D29922"/><rect x="434" y="54" width="4" height="14" fill="#D29922"/><rect x="434" y="36" width="4" height="14" fill="#D29922"/>
+    <rect x="32" y="168" width="12" height="64" fill="#E6EDF3"></rect>
+    <rect x="756" y="168" width="12" height="64" fill="#E6EDF3"></rect>
+    <rect x="394" y="194" width="12" height="12" fill="#E6EDF3"></rect>
+  </g>
+  <rect x="0.5" y="0.5" width="799" height="399" fill="none" stroke="#30363D" stroke-width="1"/>
+</svg>

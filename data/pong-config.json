@@ -1,0 +1,9 @@
+{
+  "ticks_per_turn": 8,
+  "paddle_step": 24,
+  "points_to_win": 7,
+  "cpu_max_speed": 5,
+  "cpu_dead_zone": 12,
+  "ball_acceleration": 1.04,
+  "ball_max_speed": 12
+}

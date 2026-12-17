@@ -1,0 +1,17 @@
+{
+  "ball_vx": -4.984900142615293,
+  "ball_vy": -0.38829185950008815,
+  "ball_x": 394.0,
+  "ball_y": 194.0,
+  "cpu_y": 168.0,
+  "last_author": "Nadie",
+  "last_move": "stay",
+  "last_outcome": "start",
+  "player_y": 168.0,
+  "score_cpu": 0,
+  "score_player": 0,
+  "seed": 8049636941933497596,
+  "turn": 0,
+  "wins_cpu": 0,
+  "wins_player": 0
+}
