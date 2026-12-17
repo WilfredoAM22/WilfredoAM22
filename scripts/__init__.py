@@ -1,1 +1,0 @@
-"""Pong game scripts."""
