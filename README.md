@@ -6,11 +6,11 @@
 
 <!-- PONG:START -->
 
-<img src="https://raw.githubusercontent.com/WilfredoAM22/WilfredoAM22/main/assets/pong.svg?v=0" alt="Tablero Pong de WilfredoAM22">
+<img src="https://raw.githubusercontent.com/WilfredoAM22/WilfredoAM22/main/assets/pong.svg?v=1" alt="Tablero Pong de WilfredoAM22">
 
 [▲ SUBIR](https://github.com/WilfredoAM22/WilfredoAM22/issues/new?title=pong%7Cup&body=Pulsa%20Submit%20new%20issue%20sin%20cambiar%20el%20t%C3%ADtulo) · [● QUIETO](https://github.com/WilfredoAM22/WilfredoAM22/issues/new?title=pong%7Cstay&body=Pulsa%20Submit%20new%20issue%20sin%20cambiar%20el%20t%C3%ADtulo) · [▼ BAJAR](https://github.com/WilfredoAM22/WilfredoAM22/issues/new?title=pong%7Cdown&body=Pulsa%20Submit%20new%20issue%20sin%20cambiar%20el%20t%C3%ADtulo)
 
-Marcador: <b>0 - 0</b> · Último movimiento: <b>● QUIETO</b> por <b>@Nadie</b>
+Marcador: <b>0 - 0</b> · Último movimiento: <b>▲ SUBIR</b> por <b>@WilfredoAM22</b>
 Récord: visitantes <b>0</b> · CPU <b>0</b>
 
 <!-- PONG:END -->
